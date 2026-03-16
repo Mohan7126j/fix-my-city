@@ -1,0 +1,149 @@
+Build a full-stack web application using the RENS stack (React.js, Express.js, Node.js, SQL) based on the attached UI design images from Figma.
+
+Project Name: Urban Civic Connect
+
+Goal:
+Create a civic issue reporting platform that allows citizens to report public infrastructure problems such as street light failures, drainage blockage, garbage overflow, electricity issues during rainy seasons, and water scarcity. The application must follow the layout and visual structure shown in the attached UI images.
+
+Frontend (React):
+Recreate the UI exactly according to the design images.
+
+Pages/Sections to implement:
+
+Hero Section
+
+Full screen background image
+
+Heading: "Shape The Future Of Your City"
+
+Subheading explaining the platform
+
+Call-to-action button "Get Started"
+
+How It Works Section
+
+Step-by-step explanation:
+Report Issue → Department Receives → Issue Resolved
+
+Why Use Section
+
+Show benefits such as transparency, faster response, and community participation.
+
+Categories Section
+Include categories shown in the design:
+
+Pothole
+
+Lighting
+
+Park
+
+Traffic Light
+
+Garbage
+
+Water Issues
+
+Featured Reports Section
+
+Display recent complaints submitted by users.
+
+FAQ Section
+
+Expandable question and answer layout.
+
+Contact Section
+
+Contact form for general queries.
+
+Footer
+
+Navigation links
+
+Contact details
+
+Social icons
+
+Backend (Node.js + Express):
+Build REST APIs for:
+
+Authentication
+POST /register
+POST /login
+
+Complaints
+POST /complaints
+GET /complaints
+GET /complaints/
+PUT /complaints//status
+
+Categories
+GET /categories
+
+Admin
+GET /admin/complaints
+PUT /admin/complaints/update-status
+
+Database (SQL):
+Create tables:
+
+Users
+id
+name
+email
+password
+role
+
+Complaints
+id
+title
+description
+category
+location
+image_url
+status
+user_id
+created_at
+
+Categories
+id
+name
+icon
+
+Complaint_updates
+id
+complaint_id
+status
+updated_at
+
+Features:
+
+JWT authentication
+
+Role-based access (Citizen and Admin)
+
+Image upload for complaints
+
+Complaint tracking system
+
+Filtering by category and status
+
+Responsive design matching the UI images
+
+Folder Structure:
+
+client
+components
+pages
+assets
+styles
+
+server
+routes
+controllers
+models
+middleware
+config
+
+Goal:
+Recreate the UI design exactly while building a functional civic issue reporting platform that connects citizens with municipal departments.

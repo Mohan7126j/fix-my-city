@@ -1,0 +1,25 @@
+packages:
+  "framer-motion": "For page transitions, hover effects, and entrance animations"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For zod schema validation integration"
+  "zod": "For client-side form validation schemas"
+  "date-fns": "For formatting timestamps beautifully"
+
+images:
+  - path: "artifacts/urban-civic-connect/public/images/hero-bg.png"
+    description: "Modern, bright city street with lush green parks and clean infrastructure, soft morning sunlight, optimistic mood, subtle green and teal accents, high quality photography"
+    aspect_ratio: "16:9"
+  - path: "artifacts/urban-civic-connect/public/images/auth-illustration.png"
+    description: "Flat vector illustration of a diverse community of citizens interacting with a digital city map, planting trees, and fixing a neighborhood. Vibrant green theme, modern corporate startup style, clean background"
+    aspect_ratio: "4:3"
+  - path: "artifacts/urban-civic-connect/public/images/map-placeholder.png"
+    description: "Clean minimal digital map UI showing city streets with subtle green glowing location pins, light mode map style, very subtle grid lines"
+    aspect_ratio: "16:9"
+  - path: "artifacts/urban-civic-connect/public/images/profile-cover.png"
+    description: "Abstract green and teal gradient mesh, smooth organic waves, vibrant but professional and clean"
+    aspect_ratio: "16:9"
+
+notes:
+  - "Using @workspace/api-client-react for API hooks."
+  - "Auth token is stored in localStorage and manually injected into the request options of the API hooks."
+  - "The index.css has been completely rewritten to support the green theme ('Voiceful' / Urban Civic Connect style) rather than the default red."
