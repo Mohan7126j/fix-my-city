@@ -7,7 +7,7 @@ import { useGetComplaints } from "@workspace/api-client-react";
 import { Search, MapPin, MessageSquare, ThumbsUp, Share2, Filter, Loader2 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
-const CATEGORIES = ["All", "Roads", "Lighting", "Waste", "Transport", "Parks", "Safety"];
+const CATEGORIES = ["All", "Roads", "Lighting", "Waste", "Transport", "Parks", "Safety", "Others"];
 
 export default function Reports() {
   const [activeCategory, setActiveCategory] = useState("All");

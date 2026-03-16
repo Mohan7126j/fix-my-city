@@ -21,6 +21,7 @@ const CATEGORIES = [
   { name: "Public Parks", icon: TreePine, color: "bg-green-100 text-green-600" },
   { name: "Traffic Signals", icon: Settings, color: "bg-blue-100 text-blue-600" },
   { name: "Safety Issues", icon: ShieldAlert, color: "bg-red-100 text-red-600" },
+  { name: "Others", icon: ChevronRight, color: "bg-gray-100 text-gray-600" },
 ];
 
 export default function Home() {

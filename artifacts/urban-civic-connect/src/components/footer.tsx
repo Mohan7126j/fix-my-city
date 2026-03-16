@@ -12,7 +12,7 @@ export function Footer() {
               <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-white/20">
                 <MapPin className="h-6 w-6 text-green-400" />
               </div>
-              <span className="font-display font-bold text-2xl tracking-tight text-white">Voiceful</span>
+              <span className="font-display font-bold text-2xl tracking-tight text-white">FixMyCity</span>
             </Link>
             <p className="text-green-200 mb-8 max-w-md leading-relaxed">
               Empowering citizens to report, track, and resolve community issues. Together, we can shape the future of our city and build better infrastructure for everyone.
@@ -56,7 +56,7 @@ export function Footer() {
         </div>
         
         <div className="border-t border-green-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-green-300">
-          <p>&copy; {new Date().getFullYear()} Voiceful (Urban Civic Connect). All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} FixMyCity. All rights reserved.</p>
           <p className="mt-2 md:mt-0 flex items-center gap-1">
             Made with <span className="text-green-500">♥</span> for a better city.
           </p>

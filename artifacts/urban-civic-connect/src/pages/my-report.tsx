@@ -235,6 +235,7 @@ export default function MyReport() {
                           <SelectItem value="Parks">Public Parks</SelectItem>
                           <SelectItem value="Transport">Traffic & Transport</SelectItem>
                           <SelectItem value="Safety">Safety Issues</SelectItem>
+                          <SelectItem value="Others">Others</SelectItem>
                         </SelectContent>
                       </Select>
                     )}

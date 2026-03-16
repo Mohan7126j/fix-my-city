@@ -41,7 +41,7 @@ export function Navbar() {
             <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
               <MapPin className="h-6 w-6 text-primary" />
             </div>
-            <span className="font-display font-bold text-2xl tracking-tight">Voiceful</span>
+            <span className="font-display font-bold text-2xl tracking-tight">FixMyCity</span>
           </Link>
 
           {/* Desktop Nav */}

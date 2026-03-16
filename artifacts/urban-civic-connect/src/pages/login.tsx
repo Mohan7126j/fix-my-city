@@ -77,7 +77,7 @@ export default function Login() {
               <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                 <MapPin className="h-6 w-6 text-white" />
               </div>
-              <span className="font-display font-bold text-2xl tracking-tight text-foreground">Voiceful</span>
+              <span className="font-display font-bold text-2xl tracking-tight text-foreground">FixMyCity</span>
             </Link>
             
             <h1 className="text-3xl font-bold tracking-tight text-foreground">Welcome back</h1>
