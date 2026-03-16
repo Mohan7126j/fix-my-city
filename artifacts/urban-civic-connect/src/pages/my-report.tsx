@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle2, Clock, UploadCloud, FileText, Search, Loader2, PenSquare, Trash2, ExternalLink } from "lucide-react";
+import { CheckCircle2, Clock, UploadCloud, FileText, Search, Loader2, PenSquare, Trash2, ExternalLink, X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 
 const reportSchema = z.object({
@@ -30,6 +31,8 @@ export default function MyReport() {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const { data: myData, isLoading } = useGetMyComplaints({}, {
     request: { headers: getAuthHeaders() },
@@ -52,6 +55,7 @@ export default function MyReport() {
       onSuccess: () => {
         toast({ title: "Report submitted successfully!" });
         form.reset();
+        setImagePreview(null);
         queryClient.invalidateQueries({ queryKey: ["/api/my/complaints"] });
       },
       onError: () => {
@@ -60,11 +64,23 @@ export default function MyReport() {
     }
   });
 
-  const onSubmit = (data: ReportForm) => {
-    createReport({ data });
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ variant: "destructive", title: "Image must be under 5MB" });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => setImagePreview(reader.result as string);
+    reader.readAsDataURL(file);
   };
 
-  if (!user) return null; // Wait for AuthProvider redirect
+  const onSubmit = (data: ReportForm) => {
+    createReport({ data: { ...data, imageUrl: imagePreview || undefined } });
+  };
+
+  if (!user) return null;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -202,11 +218,36 @@ export default function MyReport() {
             <CardContent className="p-6">
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                 
-                {/* File Upload mock */}
-                <div className="w-full h-32 border-2 border-dashed border-primary/30 rounded-xl bg-primary/5 flex flex-col items-center justify-center text-primary cursor-pointer hover:bg-primary/10 transition-colors">
-                  <UploadCloud className="h-8 w-8 mb-2" />
-                  <span className="text-sm font-medium">Upload Photo (Optional)</span>
-                </div>
+                {/* File Upload */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleImageChange}
+                />
+                {imagePreview ? (
+                  <div className="relative w-full h-32 rounded-xl overflow-hidden border border-primary/20">
+                    <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => { setImagePreview(null); if (fileInputRef.current) fileInputRef.current.value = ""; }}
+                      className="absolute top-2 right-2 p-1 bg-black/60 text-white rounded-full hover:bg-black/80 transition-colors"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="w-full h-32 border-2 border-dashed border-primary/30 rounded-xl bg-primary/5 flex flex-col items-center justify-center text-primary cursor-pointer hover:bg-primary/10 transition-colors"
+                  >
+                    <UploadCloud className="h-8 w-8 mb-2" />
+                    <span className="text-sm font-medium">Upload Photo (Optional)</span>
+                    <span className="text-xs text-muted-foreground mt-1">PNG, JPG up to 5MB</span>
+                  </button>
+                )}
 
                 <div className="space-y-2">
                   <Label htmlFor="title">Issue Title</Label>

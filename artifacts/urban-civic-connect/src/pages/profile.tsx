@@ -1,23 +1,62 @@
+import { useRef, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MapPin, Calendar, Edit3 } from "lucide-react";
+import { MapPin, Calendar, Edit3, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { Link } from "wouter";
-import { useGetMyComplaints } from "@workspace/api-client-react";
+import { useGetMyComplaints, useUpdateProfile } from "@workspace/api-client-react";
 import { getAuthHeaders } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function Profile() {
   const { user } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   
   const { data: myData } = useGetMyComplaints({}, {
     request: { headers: getAuthHeaders() },
     query: { enabled: !!user }
   });
 
+  const { mutate: updateProfile, isPending: isUploadingAvatar } = useUpdateProfile({
+    request: { headers: getAuthHeaders() },
+    mutation: {
+      onSuccess: () => {
+        toast({ title: "Profile photo updated!" });
+        queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+      },
+      onError: () => {
+        toast({ variant: "destructive", title: "Failed to update photo" });
+        setAvatarPreview(null);
+      }
+    }
+  });
+
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ variant: "destructive", title: "Image must be under 5MB" });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result as string;
+      setAvatarPreview(dataUrl);
+      updateProfile({ data: { avatarUrl: dataUrl } });
+    };
+    reader.readAsDataURL(file);
+  };
+
   if (!user) return null;
+
+  const currentAvatar = avatarPreview || user.avatarUrl || `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&fit=crop`;
 
   return (
     <div className="min-h-screen bg-background pb-12">
@@ -36,11 +75,29 @@ export default function Profile() {
         <div className="relative -mt-20 sm:-mt-24 mb-8 flex flex-col sm:flex-row items-center sm:items-end gap-6 sm:gap-8">
           <div className="relative group">
             <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-background shadow-xl bg-muted">
-              <AvatarImage src={user.avatarUrl || `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&fit=crop`} />
+              <AvatarImage src={currentAvatar} />
               <AvatarFallback className="text-4xl">{user.name.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
-            <button className="absolute bottom-2 right-2 p-2 bg-primary text-white rounded-full shadow-lg hover:bg-primary/90 transition-colors">
-              <Edit3 className="h-4 w-4" />
+
+            {/* Hidden file input */}
+            <input
+              ref={avatarInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleAvatarChange}
+            />
+
+            <button
+              onClick={() => avatarInputRef.current?.click()}
+              disabled={isUploadingAvatar}
+              className="absolute bottom-2 right-2 p-2 bg-primary text-white rounded-full shadow-lg hover:bg-primary/90 transition-colors disabled:opacity-70"
+              title="Change profile photo"
+            >
+              {isUploadingAvatar
+                ? <Loader2 className="h-4 w-4 animate-spin" />
+                : <Edit3 className="h-4 w-4" />
+              }
             </button>
           </div>
           
